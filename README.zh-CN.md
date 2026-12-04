@@ -6,14 +6,25 @@
 
 ![虚构示例仓库的改动列表和测试文件视图](docs/images/filtered-changes.png)
 
-## 安装与使用
+## 从 GitHub 安装
 
 需要 VS Code 1.146 或以上、Git，以及内置 Git 扩展。
 
-1. 在扩展面板搜索由 `abneil69` 发布的 `Git Review Filter`。使用本地构建时，运行 **Extensions: Install from VSIX…** 安装。
-2. 打开 Git 仓库，在活动栏点 **Git Review Filter**。
-3. 点击文件查看 diff。标题栏可以切换 List 和 Tree。
-4. 展开底部的「测试文件」查看被过滤的改动。该区域可独立切换 List 和 Tree。
+**交给 AI 一键安装**：把下面这段提示词复制给能运行本地命令的 AI 助手。
+
+```text
+请在我的本机 VS Code 安装 Git Review Filter。从 https://github.com/abneil69/git-review-filter/releases/latest 下载最新版的 git-review-filter-*.vsix 安装包。确认 VS Code 版本至少为 1.146，使用 code --install-extension 加上下载文件的路径执行安装，再用 code --list-extensions --show-versions 确认 abneil69.git-review-filter 已安装。如果没有 code 命令，请告诉我已下载的文件路径，并提示我在 VS Code 中运行 Extensions: Install from VSIX…。请保留其他扩展和设置。
+```
+
+**手动安装**：从 [GitHub 最新发布](https://github.com/abneil69/git-review-filter/releases/latest)下载 `git-review-filter-*.vsix`。在 VS Code 命令面板运行 **Extensions: Install from VSIX…**，选择下载的文件。
+
+如果已装过本地旧扩展 `neil-local.go-review`，请先禁用旧扩展，再启用 `abneil69.git-review-filter`，避免命令冲突。
+
+## 使用
+
+1. 打开 Git 仓库，在活动栏点 **Git Review Filter**。
+2. 点击文件查看 diff。标题栏可以切换 List 和 Tree。
+3. 展开底部的「测试文件」查看被过滤的改动。该区域可独立切换 List 和 Tree。
 
 ![查看虚构示例仓库中 Go 测试文件的只读 diff](docs/images/test-diff.png)
 

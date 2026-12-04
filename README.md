@@ -6,14 +6,25 @@ Review Git changes in a dedicated VS Code sidebar. Git Review Filter separates t
 
 ![Git Review Filter showing source changes and tests from a sample repository](docs/images/filtered-changes.png)
 
-## Getting started
+## Install from GitHub
 
 Requires VS Code 1.146 or later, Git, and the built-in Git extension.
 
-1. In Extensions, search for `Git Review Filter` by `abneil69`. For a local build, run **Extensions: Install from VSIX…** and select the package.
-2. Open a Git repository and select **Git Review Filter** in the Activity Bar.
-3. Select a changed file to open its diff. Use the toolbar to switch between List and Tree.
-4. Expand **测试文件** (Test Files) to review filtered changes. This view has its own List and Tree controls.
+**Install with an AI coding assistant:** Copy this prompt into an assistant that can run local commands.
+
+```text
+Install Git Review Filter in my local VS Code. Download the git-review-filter-*.vsix asset from the latest release at https://github.com/abneil69/git-review-filter/releases/latest. Confirm that VS Code is version 1.146 or later, run code --install-extension with the downloaded VSIX path, and verify that abneil69.git-review-filter appears in code --list-extensions --show-versions. If the code CLI is unavailable, give me the downloaded file path and tell me to use Extensions: Install from VSIX… in VS Code. Leave other extensions and settings alone.
+```
+
+**Install manually:** Download `git-review-filter-*.vsix` from the [latest GitHub Release](https://github.com/abneil69/git-review-filter/releases/latest). In VS Code, open the Command Palette, run **Extensions: Install from VSIX…**, and select the file.
+
+If you already installed the old local extension `neil-local.go-review`, disable it before enabling `abneil69.git-review-filter` so their commands do not conflict.
+
+## Getting started
+
+1. Open a Git repository and select **Git Review Filter** in the Activity Bar.
+2. Select a changed file to open its diff. Use the toolbar to switch between List and Tree.
+3. Expand **测试文件** (Test Files) to review filtered changes. This view has its own List and Tree controls.
 
 ![Read-only diff for a Go test in the fictional sample repository](docs/images/test-diff.png)
 
