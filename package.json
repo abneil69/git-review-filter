@@ -2,7 +2,7 @@
   "name": "git-review-filter",
   "displayName": "Git Review Filter",
   "description": "Review Git changes with configurable test filters and a separate read-only test view.",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "publisher": "abneil69",
   "license": "MIT",
   "engines": {
@@ -147,6 +147,26 @@
         "command": "goReview.tests.showList",
         "title": "测试文件：切换为 List",
         "icon": "$(list-flat)"
+      },
+      {
+        "command": "goReview.expandAll",
+        "title": "Git Review Filter：全部展开",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "goReview.collapseAll",
+        "title": "Git Review Filter：全部折叠",
+        "icon": "$(collapse-all)"
+      },
+      {
+        "command": "goReview.tests.expandAll",
+        "title": "测试文件：全部展开",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "goReview.tests.collapseAll",
+        "title": "测试文件：全部折叠",
+        "icon": "$(collapse-all)"
       }
     ],
     "viewsContainers": {
@@ -217,6 +237,26 @@
           "command": "goReview.refresh",
           "when": "view == goReview.tests",
           "group": "navigation@5"
+        },
+        {
+          "command": "goReview.expandAll",
+          "when": "view == goReview.changes && goReview.changes.expansionAction == expand",
+          "group": "navigation@6"
+        },
+        {
+          "command": "goReview.collapseAll",
+          "when": "view == goReview.changes && goReview.changes.expansionAction == collapse",
+          "group": "navigation@6"
+        },
+        {
+          "command": "goReview.tests.expandAll",
+          "when": "view == goReview.tests && goReview.tests.expansionAction == expand",
+          "group": "navigation@6"
+        },
+        {
+          "command": "goReview.tests.collapseAll",
+          "when": "view == goReview.tests && goReview.tests.expansionAction == collapse",
+          "group": "navigation@6"
         }
       ],
       "view/item/context": [

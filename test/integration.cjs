@@ -354,11 +354,11 @@ exports.run = async function run() {
       assert.deepEqual(new Set([...sources, ...tests]), all);
     });
 
-    await check("test-view menus expose only layout and refresh controls and retain primary Git actions", async () => {
+    await check("test-view menus expose only layout and navigation controls and retain primary Git actions", async () => {
       assert.deepEqual(extension.packageJSON.contributes.views.goReview.map(view => view.id), ["goReview.changes", "goReview.tests"]);
       const menus = extension.packageJSON.contributes.menus;
       assert.deepEqual(menus["view/title"].filter(item => item.when.startsWith("view == goReview.tests"))
-        .map(item => item.command).sort(), ["goReview.refresh", "goReview.tests.showList", "goReview.tests.showTree"]);
+        .map(item => item.command).sort(), ["goReview.refresh", "goReview.tests.collapseAll", "goReview.tests.expandAll", "goReview.tests.showList", "goReview.tests.showTree"]);
       assert.ok(menus["view/item/context"].every(item => !item.when.includes("goReview.tests")));
       assert.ok(menus["view/title"].some(item => item.command === "goReview.commit" && item.when === "view == goReview.changes"));
     });

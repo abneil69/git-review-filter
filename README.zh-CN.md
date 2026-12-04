@@ -49,6 +49,7 @@ gh release download --repo abneil69/git-review-filter --pattern 'git-review-filt
 1. 打开 Git 仓库，在活动栏点 **Git Review Filter**。
 2. 点击文件查看 diff。标题栏可以切换 List 和 Tree。
 3. 展开底部的「测试文件」查看被过滤的改动。该区域可独立切换 List 和 Tree。
+4. 两个视图的标题栏各用一个按钮切换展开和折叠。有顶层项打开时显示「全部折叠」，全部收起后显示「全部展开」。按钮只作用于当前视图的仓库、改动分组和目录。
 
 ![查看虚构示例仓库中 Go 测试文件的只读 diff](docs/images/test-diff.png)
 

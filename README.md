@@ -49,6 +49,7 @@ Upgrade my local VS Code extension abneil69.git-review-filter. Check the install
 1. Open a Git repository and select **Git Review Filter** in the Activity Bar.
 2. Select a changed file to open its diff. Use the toolbar to switch between List and Tree.
 3. Expand **测试文件** (Test Files) to review filtered changes. This view has its own List and Tree controls.
+4. In either view, the toolbar uses one button for both actions. It shows **Collapse All** when any top-level item is open, and **Expand All** when all are closed. It acts on the repositories, change groups, and folders in that view.
 
 ![Read-only diff for a Go test in the fictional sample repository](docs/images/test-diff.png)
 

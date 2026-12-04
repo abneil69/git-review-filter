@@ -51,6 +51,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     vscode.commands.registerCommand("goReview.showList", () => review.setViewMode("list")),
     vscode.commands.registerCommand("goReview.tests.showTree", () => tests.setViewMode("tree")),
     vscode.commands.registerCommand("goReview.tests.showList", () => tests.setViewMode("list")),
+    vscode.commands.registerCommand("goReview.expandAll", () => review.setExpanded(true)),
+    vscode.commands.registerCommand("goReview.collapseAll", () => review.setExpanded(false)),
+    vscode.commands.registerCommand("goReview.tests.expandAll", () => tests.setExpanded(true)),
+    vscode.commands.registerCommand("goReview.tests.collapseAll", () => tests.setExpanded(false)),
     vscode.commands.registerCommand("goReview.openFile", async (file: ReviewFile) => {
       if (file.change.status !== Status.DELETED && file.change.status !== Status.INDEX_DELETED) {
         await vscode.commands.executeCommand("git.openFile", file.uri);

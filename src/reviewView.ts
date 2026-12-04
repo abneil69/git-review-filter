@@ -29,6 +29,10 @@ export class ReviewView implements vscode.TreeDataProvider<ReviewNode>, vscode.D
   private viewMode: "tree" | "list";
   private readonly viewModeKey: string;
   private readonly viewModeContext: string;
+  private readonly expansionContext: string;
+  private expandedRoots = new Map<string, boolean>();
+  private defaultExpanded = true;
+  private expansionRevision = 0;
 
   constructor(
     private readonly git: API,
@@ -39,8 +43,12 @@ export class ReviewView implements vscode.TreeDataProvider<ReviewNode>, vscode.D
     this.viewModeContext = testsOnly ? "goReview.testsViewMode" : "goReview.viewMode";
     this.viewMode = context.workspaceState.get<"tree" | "list">(this.viewModeKey, "list");
     void vscode.commands.executeCommand("setContext", this.viewModeContext, this.viewMode);
-    this.view = vscode.window.createTreeView(testsOnly ? "goReview.tests" : "goReview.changes", { treeDataProvider: this });
+    const viewId = testsOnly ? "goReview.tests" : "goReview.changes";
+    this.expansionContext = `${viewId}.expansionAction`;
+    this.view = vscode.window.createTreeView(viewId, { treeDataProvider: this });
     this.subscriptions = [
+      this.view.onDidExpandElement(event => this.onRootExpansion(event.element, true)),
+      this.view.onDidCollapseElement(event => this.onRootExpansion(event.element, false)),
       git.onDidOpenRepository(repository => {
         this.watchRepository(repository);
         this.refresh();
@@ -64,6 +72,39 @@ export class ReviewView implements vscode.TreeDataProvider<ReviewNode>, vscode.D
 
   refresh(): void {
     this.changed.fire();
+  }
+
+  setExpanded(expanded: boolean): void {
+    // VS Code remembers expansion by ID. Replace IDs only on an explicit bulk action.
+    this.defaultExpanded = expanded;
+    this.expansionRevision++;
+    this.expandedRoots.clear();
+    this.refresh();
+  }
+
+  private rootKey(element: ReviewRepository | ReviewGroup): string {
+    if (element.kind === "repository") {
+      return element.repository.rootUri.toString();
+    }
+    return `${element.repository.rootUri}/${element.group}`;
+  }
+
+  private updateExpansionAction(): void {
+    const action = this.expandedRoots.size === 0 ? undefined
+      : [...this.expandedRoots.values()].some(expanded => expanded) ? "collapse" : "expand";
+    void vscode.commands.executeCommand("setContext", this.expansionContext, action);
+  }
+
+  private onRootExpansion(element: ReviewNode, expanded: boolean): void {
+    if (element.kind !== "repository" && element.kind !== "group") {
+      return;
+    }
+
+    const key = this.rootKey(element);
+    if (this.expandedRoots.has(key)) {
+      this.expandedRoots.set(key, expanded);
+      this.updateExpansionAction();
+    }
   }
 
   async setViewMode(mode: "tree" | "list"): Promise<void> {
@@ -110,7 +151,13 @@ export class ReviewView implements vscode.TreeDataProvider<ReviewNode>, vscode.D
       this.view.message = "改动均为测试文件，可在下方查看；全部暂存和提交仍包含这些文件。";
     }
 
-    return repositories.length === 1 ? repositories[0].groups : repositories;
+    const roots = repositories.length === 1 ? repositories[0].groups : repositories;
+    this.expandedRoots = new Map(roots.map(root => {
+      const key = this.rootKey(root);
+      return [key, this.expandedRoots.get(key) ?? this.defaultExpanded];
+    }));
+    this.updateExpansionAction();
+    return roots;
   }
 
   private fileTree(group: ReviewGroup): ReviewNode[] {
@@ -136,30 +183,34 @@ export class ReviewView implements vscode.TreeDataProvider<ReviewNode>, vscode.D
   }
 
   getTreeItem(element: ReviewNode): vscode.TreeItem {
+    const idPrefix = this.expansionRevision ? `${this.expansionRevision}:` : "";
+    const branchState = this.defaultExpanded ? vscode.TreeItemCollapsibleState.Expanded
+      : vscode.TreeItemCollapsibleState.Collapsed;
+
     if (element.kind === "repository") {
-      const item = new vscode.TreeItem(basename(element.repository.rootUri.fsPath), vscode.TreeItemCollapsibleState.Expanded);
-      item.id = element.repository.rootUri.toString();
+      const item = new vscode.TreeItem(basename(element.repository.rootUri.fsPath), branchState);
+      item.id = `${idPrefix}${element.repository.rootUri}`;
       item.contextValue = this.testsOnly ? "testRepository" : "repository";
       item.tooltip = element.repository.rootUri.fsPath;
       item.iconPath = new vscode.ThemeIcon("repo");
       return item;
     }
     if (element.kind === "group") {
-      const item = new vscode.TreeItem(element.label, vscode.TreeItemCollapsibleState.Expanded);
-      item.id = `${element.repository.rootUri}/${element.group}`;
+      const item = new vscode.TreeItem(element.label, branchState);
+      item.id = `${idPrefix}${element.repository.rootUri}/${element.group}`;
       item.contextValue = this.testsOnly ? "testGroup" : `${element.group}Group`;
       const hidden = element.total - element.files.length;
       item.description = hidden > 0 ? `${element.files.length} 项，另有 ${hidden} 个测试已隐藏` : `${element.total}`;
       return item;
     }
     if (element.kind === "folder") {
-      const item = new vscode.TreeItem(basename(element.path), vscode.TreeItemCollapsibleState.Expanded);
-      item.id = `${element.group.repository.rootUri}/${element.group.group}/${element.path}`;
+      const item = new vscode.TreeItem(basename(element.path), branchState);
+      item.id = `${idPrefix}${element.group.repository.rootUri}/${element.group.group}/${element.path}`;
       return item;
     }
 
     const item = new vscode.TreeItem(basename(element.uri.fsPath));
-    item.id = `${element.group}:${element.uri}`;
+    item.id = `${idPrefix}${element.group}:${element.uri}`;
     item.contextValue = this.testsOnly ? "testFile" : `${element.group}File`;
     item.resourceUri = element.uri;
     item.iconPath = vscode.ThemeIcon.File;
