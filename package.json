@@ -1,0 +1,394 @@
+{
+  "name": "go-review",
+  "displayName": "Go Review",
+  "description": "Review Git changes with configurable test filters and a separate read-only test view.",
+  "version": "0.6.0",
+  "publisher": "abneil69",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "SCM Providers"
+  ],
+  "main": "./out/extension.js",
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Go Review",
+      "properties": {
+        "goReview.testFilter.go": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "order": 1,
+          "markdownDescription": "将 Go 的 `*_test.go` 文件移到「测试文件」视图。"
+        },
+        "goReview.testFilter.node": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "order": 2,
+          "markdownDescription": "将 `*.test.*`、`*.spec.*`、`test.*`、`spec.*`、`test-*`，以及 `__tests__/`、`test/`、`tests/` 下的 Node 文件移到「测试文件」视图。适用扩展名：`.js`、`.jsx`、`.mjs`、`.cjs`、`.ts`、`.tsx`、`.mts`、`.cts`。"
+        },
+        "goReview.testFilter.python": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "order": 3,
+          "markdownDescription": "将 Python 的 `test_*.py`、`*_test.py` 文件移到「测试文件」视图。"
+        },
+        "goReview.testFilter.java": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "order": 4,
+          "markdownDescription": "将 `src/test/`、`src/androidTest/` 下的 `.java` 文件移到「测试文件」视图。"
+        },
+        "goReview.testFilter.kotlin": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "order": 5,
+          "markdownDescription": "将 `src/test/`、`src/*Test/` 下的 `.kt` 文件移到「测试文件」视图，例如 `src/androidTest/`、`src/commonTest/`、`src/jvmTest/`。"
+        },
+        "goReview.testFilter.cSharp": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "order": 6,
+          "markdownDescription": "将 C# 的 `*Test.cs`、`*Tests.cs`，以及 `tests/`、`*Tests/` 下的 `.cs` 文件移到「测试文件」视图，例如 `App.Tests/UnitTest1.cs`。"
+        },
+        "goReview.testFilter.rust": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "order": 7,
+          "markdownDescription": "将 `tests/` 下的 `.rs` 文件移到「测试文件」视图。源码文件里的 `#[cfg(test)]` 不会使整个文件被过滤。"
+        },
+        "goReview.testFilter.swift": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "order": 8,
+          "markdownDescription": "将 `*Tests/` 下的 `.swift` 文件移到「测试文件」视图，例如 `Tests/`、`AppTests/`、`AppUITests/`。"
+        },
+        "goReview.testFilter.customPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "order": 9,
+          "markdownDescription": "附加的测试文件过滤规则。每条规则是一个相对于 Git 仓库根目录的 glob，使用 `/` 分隔路径。例如 `**/*_spec.rb` 匹配各层目录的 Ruby spec 文件，`integration-tests/**` 匹配仓库根目录下该目录的内容。命中任一规则的改动都会移到「测试文件」视图。"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "goReview.refresh",
+        "title": "Go Review：刷新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "goReview.showTree",
+        "title": "Go Review：切换为 Tree",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "goReview.showList",
+        "title": "Go Review：切换为 List",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "goReview.stage",
+        "title": "Go Review：暂存文件",
+        "icon": "$(add)"
+      },
+      {
+        "command": "goReview.unstage",
+        "title": "Go Review：取消暂存文件",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "goReview.stageAll",
+        "title": "Go Review：全部暂存（含隐藏测试）",
+        "icon": "$(add)"
+      },
+      {
+        "command": "goReview.unstageAll",
+        "title": "Go Review：取消全部暂存（含隐藏测试）",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "goReview.commit",
+        "title": "Go Review：提交暂存区",
+        "icon": "$(check)"
+      },
+      {
+        "command": "goReview.openFile",
+        "title": "Go Review：打开文件",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "goReview.discard",
+        "title": "Go Review：放弃更改",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "goReview.tests.showTree",
+        "title": "测试文件：切换为 Tree",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "goReview.tests.showList",
+        "title": "测试文件：切换为 List",
+        "icon": "$(list-flat)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "goReview",
+          "title": "Go Review",
+          "icon": "media/review.svg"
+        }
+      ]
+    },
+    "views": {
+      "goReview": [
+        {
+          "id": "goReview.changes",
+          "name": "更改（排除测试）"
+        },
+        {
+          "id": "goReview.tests",
+          "name": "测试文件",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "goReview.commit",
+          "when": "view == goReview.changes",
+          "group": "navigation@0"
+        },
+        {
+          "command": "goReview.stageAll",
+          "when": "view == goReview.changes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "goReview.unstageAll",
+          "when": "view == goReview.changes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "goReview.showTree",
+          "when": "view == goReview.changes && goReview.viewMode != tree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "goReview.showList",
+          "when": "view == goReview.changes && goReview.viewMode == tree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "goReview.refresh",
+          "when": "view == goReview.changes",
+          "group": "navigation@5"
+        },
+        {
+          "command": "goReview.tests.showTree",
+          "when": "view == goReview.tests && goReview.testsViewMode != tree",
+          "group": "navigation@3"
+        },
+        {
+          "command": "goReview.tests.showList",
+          "when": "view == goReview.tests && goReview.testsViewMode == tree",
+          "group": "navigation@4"
+        },
+        {
+          "command": "goReview.refresh",
+          "when": "view == goReview.tests",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "goReview.stage",
+          "when": "view == goReview.changes && viewItem == workingFile",
+          "group": "inline@3"
+        },
+        {
+          "command": "goReview.stage",
+          "when": "view == goReview.changes && viewItem == workingFile",
+          "group": "git@1"
+        },
+        {
+          "command": "goReview.unstage",
+          "when": "view == goReview.changes && viewItem == indexFile",
+          "group": "inline@2"
+        },
+        {
+          "command": "goReview.unstage",
+          "when": "view == goReview.changes && viewItem == indexFile",
+          "group": "git@1"
+        },
+        {
+          "command": "goReview.stageAll",
+          "when": "view == goReview.changes && viewItem == workingGroup",
+          "group": "inline@1"
+        },
+        {
+          "command": "goReview.stageAll",
+          "when": "view == goReview.changes && viewItem == workingGroup",
+          "group": "git@1"
+        },
+        {
+          "command": "goReview.stageAll",
+          "when": "view == goReview.changes && viewItem == repository",
+          "group": "inline@1"
+        },
+        {
+          "command": "goReview.stageAll",
+          "when": "view == goReview.changes && viewItem == repository",
+          "group": "git@1"
+        },
+        {
+          "command": "goReview.unstageAll",
+          "when": "view == goReview.changes && viewItem == indexGroup",
+          "group": "inline@2"
+        },
+        {
+          "command": "goReview.unstageAll",
+          "when": "view == goReview.changes && viewItem == indexGroup",
+          "group": "git@2"
+        },
+        {
+          "command": "goReview.unstageAll",
+          "when": "view == goReview.changes && viewItem == repository",
+          "group": "inline@2"
+        },
+        {
+          "command": "goReview.unstageAll",
+          "when": "view == goReview.changes && viewItem == repository",
+          "group": "git@2"
+        },
+        {
+          "command": "goReview.commit",
+          "when": "view == goReview.changes && viewItem == indexGroup",
+          "group": "inline@3"
+        },
+        {
+          "command": "goReview.commit",
+          "when": "view == goReview.changes && viewItem == indexGroup",
+          "group": "git@3"
+        },
+        {
+          "command": "goReview.commit",
+          "when": "view == goReview.changes && viewItem == repository",
+          "group": "inline@3"
+        },
+        {
+          "command": "goReview.commit",
+          "when": "view == goReview.changes && viewItem == repository",
+          "group": "git@3"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "view == goReview.changes && viewItem == workingFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "view == goReview.changes && viewItem == workingFile",
+          "group": "navigation"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "view == goReview.changes && viewItem == indexFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "view == goReview.changes && viewItem == indexFile",
+          "group": "navigation"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "view == goReview.changes && viewItem == mergeFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "view == goReview.changes && viewItem == mergeFile",
+          "group": "navigation"
+        },
+        {
+          "command": "goReview.discard",
+          "when": "view == goReview.changes && viewItem == workingFile",
+          "group": "inline@2"
+        },
+        {
+          "command": "goReview.discard",
+          "when": "view == goReview.changes && viewItem == workingFile",
+          "group": "git@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "goReview.stage",
+          "when": "false"
+        },
+        {
+          "command": "goReview.unstage",
+          "when": "false"
+        },
+        {
+          "command": "goReview.openFile",
+          "when": "false"
+        },
+        {
+          "command": "goReview.discard",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "npm run compile && node test/run.cjs",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies --out go-review-0.6.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.146.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "~5.9.3"
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abneil69/vscode-go-review.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abneil69/vscode-go-review/issues"
+  },
+  "homepage": "https://github.com/abneil69/vscode-go-review#readme",
+  "keywords": [
+    "git",
+    "code review",
+    "go",
+    "tests",
+    "diff"
+  ]
+}

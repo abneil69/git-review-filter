@@ -1,0 +1,71 @@
+# Go Review
+
+[简体中文](README.zh-CN.md) · [Report an issue](https://github.com/abneil69/vscode-go-review/issues)
+
+Review Git changes in a dedicated VS Code sidebar. Go Review separates test changes from the main list and keeps them available in a read-only view at the bottom.
+
+![Go Review showing source changes and tests from a sample repository](docs/images/filtered-changes.png)
+
+## Getting started
+
+Requires VS Code 1.146 or later, Git, and the built-in Git extension.
+
+1. In Extensions, search for `Go Review` by `abneil69`. For a local build, run **Extensions: Install from VSIX…** and select the package.
+2. Open a Git repository and select **Go Review** in the Activity Bar.
+3. Select a changed file to open its diff. Use the toolbar to switch between List and Tree.
+4. Expand **测试文件** (Test Files) to review filtered changes. This view has its own List and Tree controls.
+
+![Read-only diff for a Go test in the fictional sample repository](docs/images/test-diff.png)
+
+## Features
+
+- Group staged, unstaged, untracked, and conflicting changes by repository.
+- Open, stage, unstage, or discard individual changes from the main view. Discard asks for confirmation.
+- Stage or unstage all changes and commit the index with the existing commit prompt.
+- Review test diffs in a separate, read-only view.
+
+**Filtering changes what you see.** Stage All and Commit still include applicable test files. Commit uses the entire index, including staged tests. For branch, push, or rebase workflows, use VS Code's built-in Source Control.
+
+## Settings
+
+Search for `@ext:abneil69.go-review` in Settings. Go and Node.js are enabled by default. Other language filters are opt-in.
+
+| Setting | Matches |
+| --- | --- |
+| `goReview.testFilter.go` | `*_test.go` |
+| `goReview.testFilter.node` | `*.test.*`, `*.spec.*`, `test.*`, `spec.*`, `test-*`, and files under `__tests__/`, `test/`, or `tests/` with JS, JSX, MJS, CJS, TS, TSX, MTS, or CTS extensions |
+| `goReview.testFilter.python` | `test_*.py`, `*_test.py` |
+| `goReview.testFilter.java` | `.java` under `src/test/` or `src/androidTest/` |
+| `goReview.testFilter.kotlin` | `.kt` under `src/test/` or `src/*Test/` |
+| `goReview.testFilter.cSharp` | `*Test.cs`, `*Tests.cs`, and `.cs` under `tests/` or `*Tests/` |
+| `goReview.testFilter.rust` | `.rs` under `tests/` |
+| `goReview.testFilter.swift` | `.swift` under `*Tests/` |
+| `goReview.testFilter.customPatterns` | Additional globs relative to each Git repository root |
+
+For example, add rules in workspace settings. Both views refresh when the settings change.
+
+```json
+{
+  "goReview.testFilter.python": true,
+  "goReview.testFilter.customPatterns": ["**/*_spec.rb", "integration-tests/**"]
+}
+```
+
+## Privacy
+
+Go Review reads local Git status and file contents to show the list and diffs. It adds no network requests or telemetry of its own. Git actions delegate to VS Code's built-in Git support, except for an index-only Git fallback on repositories with no first commit. The screenshots use a fictional repository.
+
+## Development
+
+```sh
+npm ci
+npm run check
+npm test
+npm run package
+```
+
+The integration tests install the built VSIX into a separate VS Code profile and use temporary Git repositories. Set `VSCODE_EXECUTABLE_PATH` to test with a specific build.
+
+## License
+
+[MIT](LICENSE). The Git API declarations retain their [upstream VS Code attribution](https://github.com/microsoft/vscode/blob/661626d0e72f97806550790a98fb87116c9db825/extensions/git/src/api/git.d.ts).

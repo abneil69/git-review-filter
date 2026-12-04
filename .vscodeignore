@@ -1,0 +1,13 @@
+src/**
+test/**
+node_modules/**
+.gitignore
+.vscodeignore
+tsconfig.json
+package-lock.json
+*.vsix
+**/AGENTS.md
+AGENTS.md
+**/.env
+**/.env.*
+docs/images/**
