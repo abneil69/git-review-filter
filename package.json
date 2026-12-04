@@ -2,7 +2,7 @@
   "name": "git-review-filter",
   "displayName": "Git Review Filter",
   "description": "Review Git changes with configurable test filters and a separate read-only test view.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "publisher": "abneil69",
   "license": "MIT",
   "engines": {
@@ -366,7 +366,7 @@
     "check": "tsc -p . --noEmit",
     "test": "npm run compile && node test/run.cjs",
     "vscode:prepublish": "npm run compile",
-    "package": "vsce package --no-dependencies --out git-review-filter-0.6.0.vsix"
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

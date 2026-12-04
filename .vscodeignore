@@ -3,6 +3,7 @@ test/**
 node_modules/**
 .gitignore
 .vscodeignore
+.github/**
 tsconfig.json
 package-lock.json
 *.vsix

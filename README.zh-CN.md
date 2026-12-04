@@ -10,6 +10,15 @@
 
 需要 VS Code 1.146 或以上、Git，以及内置 Git 扩展。
 
+**命令行安装**：在 macOS 或 Linux 上，安装 `gh` 并确保 `code` 命令可用，然后运行：
+
+```sh
+download_dir="$(mktemp -d)"
+gh release download --repo abneil69/git-review-filter --pattern 'git-review-filter-*.vsix' --dir "$download_dir" &&
+  code --install-extension "$download_dir"/git-review-filter-*.vsix &&
+  code --list-extensions --show-versions | grep '^abneil69[.]git-review-filter@'
+```
+
 **交给 AI 一键安装**：把下面这段提示词复制给能运行本地命令的 AI 助手。
 
 ```text
@@ -18,7 +27,22 @@
 
 **手动安装**：从 [GitHub 最新发布](https://github.com/abneil69/git-review-filter/releases/latest)下载 `git-review-filter-*.vsix`。在 VS Code 命令面板运行 **Extensions: Install from VSIX…**，选择下载的文件。
 
-如果已装过本地旧扩展 `neil-local.go-review`，请先禁用旧扩展，再启用 `abneil69.git-review-filter`，避免命令冲突。
+## 升级插件
+
+从 [GitHub 最新发布](https://github.com/abneil69/git-review-filter/releases/latest)下载新版 VSIX，覆盖安装即可，原有扩展设置会保留。在 macOS 或 Linux 上，可用 `gh` 和 `code` 执行：
+
+```sh
+download_dir="$(mktemp -d)"
+gh release download --repo abneil69/git-review-filter --pattern 'git-review-filter-*.vsix' --dir "$download_dir" &&
+  code --install-extension "$download_dir"/git-review-filter-*.vsix --force &&
+  code --list-extensions --show-versions | grep '^abneil69[.]git-review-filter@'
+```
+
+**交给 AI 一键升级**：
+
+```text
+请升级我本机的 VS Code 扩展 abneil69.git-review-filter。先用 code --list-extensions --show-versions 检查已安装版本，再与 https://github.com/abneil69/git-review-filter/releases/latest 的版本比较。如果有更新，下载该版本的 git-review-filter-*.vsix，用 code --install-extension <下载的 VSIX 路径> --force 覆盖安装，然后验证已安装版本。如果已是同版本或更新的版本，保持现状。请保留我的扩展设置。如果没有 code 命令，请告诉我 VSIX 下载路径，并说明如何用 Extensions: Install from VSIX… 升级。
+```
 
 ## 使用
 
@@ -71,6 +95,8 @@ npm run package
 ```
 
 集成测试在独立 VS Code 配置和临时 Git 仓库中执行。可以用 `VSCODE_EXECUTABLE_PATH` 指定 VS Code。
+
+发版时，先更新并推送 `package.json` 和 `package-lock.json` 的版本号（`npm version <版本> --no-git-tag-version` 会更新这两个文件），再从对应提交发布标签为 `v<版本>` 的 GitHub Release。**Build VSIX** 工作流会从该标签构建安装包并附到 Release。在 Actions 页手动运行时，只生成可下载的构建产物。
 
 ## 许可证
 

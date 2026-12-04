@@ -10,6 +10,15 @@ Review Git changes in a dedicated VS Code sidebar. Git Review Filter separates t
 
 Requires VS Code 1.146 or later, Git, and the built-in Git extension.
 
+**Install from the command line** on macOS or Linux with `gh` and `code` available:
+
+```sh
+download_dir="$(mktemp -d)"
+gh release download --repo abneil69/git-review-filter --pattern 'git-review-filter-*.vsix' --dir "$download_dir" &&
+  code --install-extension "$download_dir"/git-review-filter-*.vsix &&
+  code --list-extensions --show-versions | grep '^abneil69[.]git-review-filter@'
+```
+
 **Install with an AI coding assistant:** Copy this prompt into an assistant that can run local commands.
 
 ```text
@@ -18,7 +27,22 @@ Install Git Review Filter in my local VS Code. Download the git-review-filter-*.
 
 **Install manually:** Download `git-review-filter-*.vsix` from the [latest GitHub Release](https://github.com/abneil69/git-review-filter/releases/latest). In VS Code, open the Command Palette, run **Extensions: Install from VSIX…**, and select the file.
 
-If you already installed the old local extension `neil-local.go-review`, disable it before enabling `abneil69.git-review-filter` so their commands do not conflict.
+## Upgrade
+
+Download the new VSIX from the [latest GitHub Release](https://github.com/abneil69/git-review-filter/releases/latest) and install it over the current version. Your extension settings carry over. On macOS or Linux, with `gh` and `code` available:
+
+```sh
+download_dir="$(mktemp -d)"
+gh release download --repo abneil69/git-review-filter --pattern 'git-review-filter-*.vsix' --dir "$download_dir" &&
+  code --install-extension "$download_dir"/git-review-filter-*.vsix --force &&
+  code --list-extensions --show-versions | grep '^abneil69[.]git-review-filter@'
+```
+
+**Upgrade with an AI coding assistant:**
+
+```text
+Upgrade my local VS Code extension abneil69.git-review-filter. Check the installed version using code --list-extensions --show-versions and compare it with the latest release at https://github.com/abneil69/git-review-filter/releases/latest. If the release is newer, download its git-review-filter-*.vsix asset, install it with code --install-extension <downloaded-vsix-path> --force, and verify the installed version. If I already have the same or a newer version, leave it as is. Preserve my extension settings. If the code CLI is unavailable, tell me where the downloaded VSIX is and how to install it via Extensions: Install from VSIX….
+```
 
 ## Getting started
 
@@ -76,6 +100,8 @@ npm run package
 ```
 
 The integration tests install the built VSIX into a separate VS Code profile and use temporary Git repositories. Set `VSCODE_EXECUTABLE_PATH` to test with a specific build.
+
+To release a new version, update and push `package.json` and `package-lock.json` with the new version (`npm version <version> --no-git-tag-version` updates both). Publish a GitHub Release tagged `v<version>` from that commit. The **Build VSIX** workflow builds from the release tag and attaches the installation package. A manual run from the Actions page builds a downloadable artifact without publishing a release.
 
 ## License
 
