@@ -1,17 +1,17 @@
-# Go Review
+# Git Review Filter
 
-[简体中文](README.zh-CN.md) · [Report an issue](https://github.com/abneil69/vscode-go-review/issues)
+[简体中文](README.zh-CN.md) · [Report an issue](https://github.com/abneil69/git-review-filter/issues)
 
-Review Git changes in a dedicated VS Code sidebar. Go Review separates test changes from the main list and keeps them available in a read-only view at the bottom.
+Review Git changes in a dedicated VS Code sidebar. Git Review Filter separates test changes from the main list and keeps them available in a read-only view at the bottom.
 
-![Go Review showing source changes and tests from a sample repository](docs/images/filtered-changes.png)
+![Git Review Filter showing source changes and tests from a sample repository](docs/images/filtered-changes.png)
 
 ## Getting started
 
 Requires VS Code 1.146 or later, Git, and the built-in Git extension.
 
-1. In Extensions, search for `Go Review` by `abneil69`. For a local build, run **Extensions: Install from VSIX…** and select the package.
-2. Open a Git repository and select **Go Review** in the Activity Bar.
+1. In Extensions, search for `Git Review Filter` by `abneil69`. For a local build, run **Extensions: Install from VSIX…** and select the package.
+2. Open a Git repository and select **Git Review Filter** in the Activity Bar.
 3. Select a changed file to open its diff. Use the toolbar to switch between List and Tree.
 4. Expand **测试文件** (Test Files) to review filtered changes. This view has its own List and Tree controls.
 
@@ -28,7 +28,7 @@ Requires VS Code 1.146 or later, Git, and the built-in Git extension.
 
 ## Settings
 
-Search for `@ext:abneil69.go-review` in Settings. Go and Node.js are enabled by default. Other language filters are opt-in.
+Search for `@ext:abneil69.git-review-filter` in Settings. Go and Node.js are enabled by default. Other language filters are opt-in.
 
 | Setting | Matches |
 | --- | --- |
@@ -53,7 +53,7 @@ For example, add rules in workspace settings. Both views refresh when the settin
 
 ## Privacy
 
-Go Review reads local Git status and file contents to show the list and diffs. It adds no network requests or telemetry of its own. Git actions delegate to VS Code's built-in Git support, except for an index-only Git fallback on repositories with no first commit. The screenshots use a fictional repository.
+Git Review Filter reads local Git status and file contents to show the list and diffs. It adds no network requests or telemetry of its own. Git actions delegate to VS Code's built-in Git support, except for an index-only Git fallback on repositories with no first commit. The screenshots use a fictional repository.
 
 ## Development
 

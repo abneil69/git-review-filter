@@ -176,7 +176,7 @@ export class ReviewView implements vscode.TreeDataProvider<ReviewNode>, vscode.D
         command: "vscode.diff",
         title: "查看改动",
         arguments: [element.original, modified,
-          `${basename(element.uri.fsPath)} · ${element.group === "index" ? "已暂存" : "更改"} · Go Review`, { preview: true }]
+          `${basename(element.uri.fsPath)} · ${element.group === "index" ? "已暂存" : "更改"} · Git Review Filter`, { preview: true }]
       };
     return item;
   }

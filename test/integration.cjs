@@ -14,7 +14,7 @@ function git(repository, ...args) {
   return execFileSync("git", [
     "-c", "core.hooksPath=/dev/null",
     "-c", "commit.gpgsign=false",
-    "-c", "user.name=Go Review Test",
+    "-c", "user.name=Git Review Filter Test",
     "-c", "user.email=go-review@example.invalid",
     ...args
   ], { cwd: repository, encoding: "utf8" });
@@ -137,7 +137,7 @@ async function createRepository(name, initial) {
   const directory = path.join(root, name);
   await fs.mkdir(directory);
   git(directory, "init", "-b", "main");
-  git(directory, "config", "user.name", "Go Review Test");
+  git(directory, "config", "user.name", "Git Review Filter Test");
   git(directory, "config", "user.email", "go-review@example.invalid");
   git(directory, "config", "commit.gpgsign", "false");
   git(directory, "config", "core.hooksPath", path.join(directory, ".git", "hooks"));

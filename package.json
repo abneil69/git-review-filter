@@ -1,6 +1,6 @@
 {
-  "name": "go-review",
-  "displayName": "Go Review",
+  "name": "git-review-filter",
+  "displayName": "Git Review Filter",
   "description": "Review Git changes with configurable test filters and a separate read-only test view.",
   "version": "0.6.0",
   "publisher": "abneil69",
@@ -17,7 +17,7 @@
   ],
   "contributes": {
     "configuration": {
-      "title": "Go Review",
+      "title": "Git Review Filter",
       "properties": {
         "goReview.testFilter.go": {
           "type": "boolean",
@@ -90,52 +90,52 @@
     "commands": [
       {
         "command": "goReview.refresh",
-        "title": "Go Review：刷新",
+        "title": "Git Review Filter：刷新",
         "icon": "$(refresh)"
       },
       {
         "command": "goReview.showTree",
-        "title": "Go Review：切换为 Tree",
+        "title": "Git Review Filter：切换为 Tree",
         "icon": "$(list-tree)"
       },
       {
         "command": "goReview.showList",
-        "title": "Go Review：切换为 List",
+        "title": "Git Review Filter：切换为 List",
         "icon": "$(list-flat)"
       },
       {
         "command": "goReview.stage",
-        "title": "Go Review：暂存文件",
+        "title": "Git Review Filter：暂存文件",
         "icon": "$(add)"
       },
       {
         "command": "goReview.unstage",
-        "title": "Go Review：取消暂存文件",
+        "title": "Git Review Filter：取消暂存文件",
         "icon": "$(remove)"
       },
       {
         "command": "goReview.stageAll",
-        "title": "Go Review：全部暂存（含隐藏测试）",
+        "title": "Git Review Filter：全部暂存（含隐藏测试）",
         "icon": "$(add)"
       },
       {
         "command": "goReview.unstageAll",
-        "title": "Go Review：取消全部暂存（含隐藏测试）",
+        "title": "Git Review Filter：取消全部暂存（含隐藏测试）",
         "icon": "$(remove)"
       },
       {
         "command": "goReview.commit",
-        "title": "Go Review：提交暂存区",
+        "title": "Git Review Filter：提交暂存区",
         "icon": "$(check)"
       },
       {
         "command": "goReview.openFile",
-        "title": "Go Review：打开文件",
+        "title": "Git Review Filter：打开文件",
         "icon": "$(go-to-file)"
       },
       {
         "command": "goReview.discard",
-        "title": "Go Review：放弃更改",
+        "title": "Git Review Filter：放弃更改",
         "icon": "$(discard)"
       },
       {
@@ -153,7 +153,7 @@
       "activitybar": [
         {
           "id": "goReview",
-          "title": "Go Review",
+          "title": "Git Review Filter",
           "icon": "media/review.svg"
         }
       ]
@@ -366,7 +366,7 @@
     "check": "tsc -p . --noEmit",
     "test": "npm run compile && node test/run.cjs",
     "vscode:prepublish": "npm run compile",
-    "package": "vsce package --no-dependencies --out go-review-0.6.0.vsix"
+    "package": "vsce package --no-dependencies --out git-review-filter-0.6.0.vsix"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -378,12 +378,12 @@
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/abneil69/vscode-go-review.git"
+    "url": "https://github.com/abneil69/git-review-filter.git"
   },
   "bugs": {
-    "url": "https://github.com/abneil69/vscode-go-review/issues"
+    "url": "https://github.com/abneil69/git-review-filter/issues"
   },
-  "homepage": "https://github.com/abneil69/vscode-go-review#readme",
+  "homepage": "https://github.com/abneil69/git-review-filter#readme",
   "keywords": [
     "git",
     "code review",

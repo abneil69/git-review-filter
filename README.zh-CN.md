@@ -1,6 +1,6 @@
-# Go Review
+# Git Review Filter
 
-[English](README.md) · [反馈问题](https://github.com/abneil69/vscode-go-review/issues)
+[English](README.md) · [反馈问题](https://github.com/abneil69/git-review-filter/issues)
 
 在 VS Code 独立侧栏中审查 Git 改动。主列表过滤测试文件，侧栏底部的「测试文件」提供只读列表和 diff。
 
@@ -10,8 +10,8 @@
 
 需要 VS Code 1.146 或以上、Git，以及内置 Git 扩展。
 
-1. 在扩展面板搜索由 `abneil69` 发布的 `Go Review`。使用本地构建时，运行 **Extensions: Install from VSIX…** 安装。
-2. 打开 Git 仓库，在活动栏点 **Go Review**。
+1. 在扩展面板搜索由 `abneil69` 发布的 `Git Review Filter`。使用本地构建时，运行 **Extensions: Install from VSIX…** 安装。
+2. 打开 Git 仓库，在活动栏点 **Git Review Filter**。
 3. 点击文件查看 diff。标题栏可以切换 List 和 Tree。
 4. 展开底部的「测试文件」查看被过滤的改动。该区域可独立切换 List 和 Tree。
 
@@ -23,7 +23,7 @@
 
 ## 过滤设置
 
-在设置里搜索 `@ext:abneil69.go-review`。Go 和 Node.js 默认开启，其他语言按需开启。保存后自动刷新两个视图。
+在设置里搜索 `@ext:abneil69.git-review-filter`。Go 和 Node.js 默认开启，其他语言按需开启。保存后自动刷新两个视图。
 
 | 设置 | 匹配规则 |
 | --- | --- |
